@@ -1,9 +1,6 @@
 import plotly.express as px
 import pandas as pd
 
-
-
-
 def plot_line(df: pd.DataFrame):
     data = df.groupby(["year", "month"], as_index=False).size()
     fig = px.line(data, x='month', y='size', color='year', title='Seasonal Trend Line since 2024',markers=True, labels={'year': 'Year', 'month': 'Month', 'size': 'Requests'})
